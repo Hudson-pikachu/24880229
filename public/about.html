@@ -193,40 +193,11 @@
         <div class="flex flex-col md:grid md:grid-cols-[6.5fr_3.5fr] gap-8">
             <div>
                 <h1 class="font-heading text-7xl mb-8">About us</h1>
-                <div>
-                    <a href="details.html"><img src="images/about-1.jpg" alt=""
-                            class="rounded-xl mb-8 me-8 lg:float-start"></a>
-                    <div class="text-justify">Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                        Similique aliquid dolorem earum quaerat quasi iste,
-                        cumque minus rerum quae suscipit deleniti eos consequuntur modi perspiciatis architecto ea porro
-                        omnis incidunt.</div>
-                    <a href="details.html" class="read-more"></a>
-                </div>
+                <div id="aboutus"></div>
             </div>
             <div>
                 <h1 class="font-heading text-7xl mb-8">Our Vision</h1>
-                <div class="flex mt-4 gap-4">
-                    <div class="basis-xs">
-                        <a href="details.html"><img src="images/vision/vision-1.jpg" alt="" class="rounded-2xl w-full"></a>
-                    </div>
-                    <div class="grow">
-                        <a href="details.html">
-                            <h2 class="text-3xl font-heading mb-4 hover:hightlight">Vision Title</h2>
-                        </a>
-                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit, quam.</p>
-                    </div>
-                </div>
-                <div class="flex mt-4 gap-4">
-                    <div class="basis-xs">
-                        <a href="details.html"><img src="images/vision/vision-2.jpg" alt="" class="rounded-2xl w-full"></a>
-                    </div>
-                    <div class="grow">
-                        <a href="details.html">
-                            <h2 class="text-3xl font-heading mb-4 hover:hightlight">Vision Title</h2>
-                        </a>
-                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit, quam.</p>
-                    </div>
-                </div>
+                <div id="visions"></div>
             </div>
             
         </div>
@@ -237,57 +208,14 @@
             <h1 class="text-7xl font-heading text-white mb-8">
                 Testimonals
             </h1>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-[url('images/quot.png')] bg-top-left bg-no-repeat ps-11">
-                    <p class="text-justify">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Vero, voluptate. Nihil ab, ex cum quam aperiam delectus vero mollitia? Laboriosam.</p>
-                    <p class="text-white mt-4">name</p>
-                    <a href="mailto:email@mail.com" class="read-more">email@mail.com</a>
-                </div>
-                <div class="bg-[url('images/quot.png')] bg-top-left bg-no-repeat ps-11">
-                    <p class="text-justify">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Vero, voluptate. Nihil ab, ex cum quam aperiam delectus vero mollitia? Laboriosam.</p>
-                    <p class="text-white mt-4">name</p>
-                    <a href="mailto:email@mail.com" class="read-more">email@mail.com</a>
-                </div>
-                <div class="bg-[url('images/quot.png')] bg-top-left bg-no-repeat ps-11">
-                    <p class="text-justify">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Vero, voluptate. Nihil ab, ex cum quam aperiam delectus vero mollitia? Laboriosam.</p>
-                    <p class="text-white mt-4">name</p>
-                    <a href="mailto:email@mail.com" class="read-more">email@mail.com</a>
-                </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="testimonials">
             </div>
         </div>
      </section>
      <!-- Our Team -->
     <section class="max-w-7xl mx-auto p-8">
         <h1 class="font-heading text-7xl mb-8">Our Team</h1>
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-            <div>
-                 <a href="details.html"><img src="images/our-team/team-1.jpg" alt="" class="rounded-2xl w-full"></a>
-                <a href="details.html">
-                    <h2 class="text-3xl font-heading py-4 hover:highlight">Name</h2>
-            </a>
-            <p class="text-justify">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ut, dolor?</p>
-            </div>
-            <div>
-                 <a href="details.html"><img src="images/our-team/team-2.jpg" alt="" class="rounded-2xl w-full"></a>
-                <a href="details.html">
-                    <h2 class="text-3xl font-heading py-4 hover:highlight">Name</h2>
-            </a>
-            <p class="text-justify">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ut, dolor?</p>
-            </div>
-            <div>
-                 <a href="details.html"><img src="images/our-team/team-3.jpg" alt="" class="rounded-2xl w-full"></a>
-                <a href="details.html">
-                    <h2 class="text-3xl font-heading py-4 hover:highlight">Name</h2>
-            </a>
-            <p class="text-justify">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ut, dolor?</p>
-            </div>
-            <div>
-                 <a href="details.html"><img src="images/our-team/team-4.jpg" alt="" class="rounded-2xl w-full"></a>
-                <a href="details.html">
-                    <h2 class="text-3xl font-heading py-4 hover:highlight">Name</h2>
-            </a>
-            <p class="text-justify">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ut, dolor?</p>
-            </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8" id="team">
         </div>
     </section>
     <!--Footer-->
@@ -326,7 +254,78 @@
     </footer>
     <!--Flowbite-->
     <script src="https://flowbite.com/docs/flowbite.min.js"></script>
+    <!-- HandlebarJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.8/handlebars.min.js"></script>
+    <script id="aboutus-template" type="text/x-handlebars-template">
+        {{#each data}}
+        <div>
+            <a href="details.html?id={{id}}"><img src="{{thumbpath}}" alt="{{title}}"
+                    class="rounded-xl mb-8 me-8 lg:float-start"></a>
+            <div class="text-justify">{{{summary}}}</div>
+            <a href="details.html?id={{id}}" class="read-more">Read more...</a>
+        </div>
+        {{/each}}
+    </script>
+    <script id="visions-template" type="text/x-handlebars-template">
+        {{#each data}}
+        <div class="flex mt-4 gap-4">
+            <div class="basis-xs">
+                <a href="details.html?id={{id}}"><img src="{{thumbpath}}" alt="{{title}}"
+                        class="rounded-2xl w-full"></a>
+            </div>
+            <div class="grow">
+                <a href="details.html?id={{id}}">
+                    <h2 class="text-3xl font-heading mb-4 hover:hightlight">{{title}}</h2>
+                </a>
+                <p>{{summary}}</p>
+            </div>
+        </div>
+        {{/each}}
+    </script>
+    <script id="team-template" type="text/x-handlebars-template">
+        {{#each data}}
+        <div>
+            <a href="details.html?id={{id}}"><img src="{{thumbpath}}" alt="{{title}}"
+                    class="rounded-2xl w-full"></a>
+            <a href="details.html?id={{id}}">
+                <h2 class="text-3xl font-heading py-4 hover:highlight">{{title}}</h2>
+            </a>
+            <p class="text-justify">{{summary}}</p>
+        </div>
+        {{/each}}
+    </script>
+    <script id="testimonials-template" type="text/x-handlebars-template">
+        {{#each data}}
+        <div class="bg-[url('images/quot.png')] bg-top-left bg-no-repeat ps-11">
+            <p class="text-justify">{{message}}</p>
+            <p class="text-white mt-4">{{name}}</p>
+            <a href="mailto:{{email}}" class="read-more">{{email}}</a>
+        </div>
+        {{/each}}
+    </script>
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/24880229.js"></script>
+    <script src="js/api/database.js"></script>
+    <script>
+        (async function () {
+            // gọi 2 truy vấn song song cho nhanh
+            const [allData, testimonials] = await Promise.all([
+                fetchDataByTypes(["aboutus", "visions", "team"]),
+                fetchTestimonials(),
+            ]);
 
+            // tách dữ liệu theo type
+            const aboutus = allData.filter(d => d.type == "aboutus");
+            const visions = allData.filter(d => d.type == "visions");
+            const team = allData.filter(d => d.type == "team");
+
+            renderView("aboutus-template", "aboutus", aboutus);
+            renderView("visions-template", "visions", visions);
+            renderView("team-template", "team", team);
+            renderView("testimonials-template", "testimonials", testimonials);
+        })();
+    </script>
 
 </body>
 

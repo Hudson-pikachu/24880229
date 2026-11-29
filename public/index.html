@@ -259,58 +259,9 @@
             </div>
         </div>
     </section>
-
     <!--Products with 4 columns-->
     <section class="max-w-7xl mx-auto py-16 grid grid-cols-2 md:grid-cols-4
-    gap-8 px-8">
-        <div class="block max-w-sm">
-            <a href="details.html">
-                <img src="images/icon-1.png" alt="Coffee" class="mx-auto">
-            </a>
-            <div class="text-center">
-                <h2 class="mt-3 text-3xl font-semibold tracking-tight text-heading">
-                    <a href="details.html">Coffee</a>
-                </h2>
-                <p class="text-sm py-4">Lorem ipsum, dolor sit amet consectetur</p>
-                <a href="details.html" class="read-more">Read more</a>
-            </div>
-        </div>
-        <div class="block max-w-sm">
-            <a href="details.html">
-                <img src="images/icon-2.png" alt="Coffee" class="mx-auto">
-            </a>
-            <div class="text-center">
-                <h2 class="mt-3 text-3xl font-semibold tracking-tight text-heading">
-                    <a href="details.html">Coffee</a>
-                </h2>
-                <p class="text-sm py-4">Lorem ipsum, dolor sit amet consectetur</p>
-                <a href="details.html" class="read-more">Read more</a>
-            </div>
-        </div>
-        <div class="block max-w-sm">
-            <a href="details.html">
-                <img src="images/icon-3.png" alt="Coffee" class="mx-auto">
-            </a>
-            <div class="text-center">
-                <h2 class="mt-3 text-3xl font-semibold tracking-tight text-heading">
-                    <a href="details.html">Coffee</a>
-                </h2>
-                <p class="text-sm py-4">Lorem ipsum, dolor sit amet consectetur</p>
-                <a href="details.html" class="read-more">Read more</a>
-            </div>
-        </div>
-        <div class="block max-w-sm">
-            <a href="details.html">
-                <img src="images/icon-4.png" alt="Coffee" class="mx-auto">
-            </a>
-            <div class="text-center">
-                <h2 class="mt-3 text-3xl font-semibold tracking-tight text-heading">
-                    <a href="details.html">Coffee</a>
-                </h2>
-                <p class="text-sm py-4">Lorem ipsum, dolor sit amet consectetur</p>
-                <a href="details.html" class="read-more">Read more</a>
-            </div>
-        </div>
+    gap-8 px-8" id="products">
     </section>
     <section class="bg-[url('images/bg-banner.gif')] bg-repeat h-2 sm:hidden"></section>
 
@@ -329,12 +280,12 @@
             </div>
             <div class="border-3 border-dashed rounded-xl border-neutral-800 p-4">
                 <h1 class="text-3xl text-white font-heading text-center">Newsletter<br>Sign Up</h1>
-                <form action="">
+                <form action="#" onsubmit="signup(event)">
                     <label for="email">Please, write an email:</label>
                     <input type="email" id="email"
                         class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
                         placeholder="John.doe@company.com" required />
-                    <button type="button"
+                    <button type="submit"
                         class="text-white bg-dark box-border border border-transparent hover:bg-dark-strong 
                         focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium 
                         leading-5 rounded-base text-2xl px-4 py-2.5 mt-2 float-end focus:outline-none font-heading">SUBSCRIBE</button>
@@ -346,46 +297,7 @@
     <!--News with 3 colums-->
     <section class="max-w-7xl mx-auto py-16 px-8">
         <h1 class="font-heading text-7xl mb-8">News</h1>
-        <div class="flex flex-col md:grid grid-cols-3 gap-8">
-            <div class="grid grid-cols-[2.5fr_7.5fr] gap-4">
-                <div>
-                    <div class="bg-lime-400 text-white font-heading rounded-2xl
-                    text-center text-3xl p-4">Mar<br>15</div>
-                </div>
-                <div>
-                    <h2 class="text-2xl font-heading hover:hightlight">
-                        <a href="details.html">Coffee Enthusiasts Rejoice</a>
-                    </h2>
-                    <p>New Study Reveals Coffee's Suprising Benefits for Mental Health</p>
-                    <a href="details.html" class="read-more">Read more</a>
-                </div>
-            </div>
-            <div class="grid grid-cols-[2.5fr_7.5fr] gap-4">
-                <div>
-                    <div class="bg-lime-400 text-white font-heading rounded-2xl
-                    text-center text-3xl p-4">Mar<br>15</div>
-                </div>
-                <div>
-                    <h2 class="text-2xl font-heading hover:hightlight">
-                        <a href="details.html">Culinary Revolution</a>
-                    </h2>
-                    <p>Ai Chefs Redefine Gourmet Dining with Innovative Dishes</p>
-                    <a href="details.html" class="read-more">Read more</a>
-                </div>
-            </div>
-            <div class="grid grid-cols-[2.5fr_7.5fr] gap-4">
-                <div>
-                    <div class="bg-lime-400 text-white font-heading rounded-2xl
-                    text-center text-3xl p-4">Mar<br>15</div>
-                </div>
-                <div>
-                    <h2 class="text-2xl font-heading hover:hightlight">
-                        <a href="details.html">Our Cakes</a>
-                    </h2>
-                    <p>Cake Artistry Reaches New Heights with 3D-printed Edible Masterpieces</p>
-                    <a href="details.html" class="read-more">Read more</a>
-                </div>
-            </div>
+        <div class="flex flex-col md:grid grid-cols-3 gap-8" id="news">
         </div>
     </section>
     <!--Footer-->
@@ -397,7 +309,8 @@
                         md:flex-row 
                         md:space-x-8 rtl:space-x-reverse md:mt-0">
                 <li>
-                    <a href="index.html" class="block py-2 px-3 text-white rounded hover:text-pink-300! active" aria-current="page">Home</a>
+                    <a href="index.html" class="block py-2 px-3 text-white rounded hover:text-pink-300! active"
+                        aria-current="page">Home</a>
                 </li>
                 <li>
                     <a href="about.html" class="block py-2 px-3 text-white rounded  hover:text-pink-300!">About</a>
@@ -412,20 +325,146 @@
                     <a href="contact.html" class="block py-2 px-3 text-white rounded hover:text-pink-300!">Contact</a>
                 </li>
                 <li>
-                    <a href="register.html" class="block py-2 px-3 text-white rounded  hover:text-pink-300! isLogout">Register</a>
+                    <a href="register.html"
+                        class="block py-2 px-3 text-white rounded  hover:text-pink-300! isLogout">Register</a>
                 </li>
                 <li>
-                    <a href="login.html" class="block py-2 px-3 text-white rounded  hover:text-pink-300! isLogout">Login</a>
+                    <a href="login.html"
+                        class="block py-2 px-3 text-white rounded  hover:text-pink-300! isLogout">Login</a>
                 </li>
             </ul>
-            </div>
         </nav>
         <div class="text-center">Copyright &copy; 2026 by 24880229 - Tran Hai Linh></div>
     </footer>
+    <!-- Toast -->
+    <div id="toast-container" class="fixed inset-0 z-50 flex items-center justify-center pointer-events-none p-4">
+        <div id="toast-success"
+            class="hidden pointer-events-auto items-center w-full max-w-sm p-4 text-body bg-neutral-primary-soft rounded-base shadow-xs border border-default"
+            role="alert">
+            <div class="inline-flex items-center justify-center shrink-0 w-7 h-7 text-fg-success bg-success-soft rounded">
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M5 11.917 9.724 16.5 19 7.5" />
+                </svg>
+                <span class="sr-only">Check icon</span>
+            </div>
+            <div class="ms-3 text-sm font-normal toast-message">Your email has been saved successfully!</div>
+            <button type="button" onclick="hideToast('success')"
+                class="ms-auto flex items-center justify-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded text-sm h-8 w-8 focus:outline-none"
+                aria-label="Close">
+                <span class="sr-only">Close</span>
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M6 18 17.94 6M18 18 6.06 6" />
+                </svg>
+            </button>
+        </div>
+        <div id="toast-warning"
+            class="hidden pointer-events-auto items-center w-full max-w-sm p-4 text-body bg-neutral-primary-soft rounded-base shadow-xs border border-default"
+            role="alert">
+            <div class="inline-flex items-center justify-center shrink-0 w-7 h-7 text-fg-warning bg-warning-soft rounded">
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 13V8m0 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+                <span class="sr-only">Warning icon</span>
+            </div>
+            <div class="ms-3 text-sm font-normal toast-message"></div>
+            <button type="button" onclick="hideToast('warning')"
+                class="ms-auto flex items-center justify-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded text-sm h-8 w-8 focus:outline-none"
+                aria-label="Close">
+                <span class="sr-only">Close</span>
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M6 18 17.94 6M18 18 6.06 6" />
+                </svg>
+            </button>
+        </div>
+    </div>
     <!--Flowbite-->
     <script src="https://flowbite.com/docs/flowbite.min.js"></script>
+    <!-- HandlebarJS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.8/handlebars.min.js"></script>
 
+    <script type="text/x-handlebars-template" id="products-template">
+        {{#each data}}
+        <div class="block max-w-sm">
+            <a href="details.html?id={{id}}">
+                <img src="{{thumbpath}}" alt="{{title}}" class="mx-auto">
+            </a>
+            <div class="text-center">
+                <h2 class="mt-3 text-3xl font-semibold tracking-tight text-heading">
+                    <a href="details.html?id={{id}}">{{title}}</a>
+                </h2>
+                <p class="text-sm py-4">{{summary}}</p>
+                <a href="details.html?id={{id}}" class="read-more">Read more</a>
+            </div>
+        </div>
+        {{/each}}
+    </script>
 
+    <script type="text/x-handlebars-template" id="news-template">
+        {{#each data}}
+        <div class="grid grid-cols-[2.5fr_7.5fr] gap-4">
+            <div>
+                <div class="bg-lime-400 text-white font-heading rounded-2xl
+                text-center text-3xl p-4">{{month}}<br>{{day}}</div>
+            </div>
+            <div>
+                <h2 class="text-2xl font-heading hover:hightlight">
+                    <a href="details.html?id={{id}}">{{title}}</a>
+                </h2>
+                <p>{{summary}}</p>
+                <a href="details.html?id={{id}}" class="read-more">Read more</a>
+            </div>
+        </div>
+        {{/each}}
+    </script>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/24880229.js"></script>
+    <script src="js/api/database.js"></script>
+    <script src="js/toast.js"></script>
+    <script>
+        (async function () {
+            let products = await fetchDataByTypes();
+            renderView("products-template", "products", products);
+
+            let news = await fetchDataByTypes(["news"]);
+            let newsWithDate = news.map((n) => {
+                const d = new Date(n.created_at);
+                return {
+                    ...n,
+                    day: d.getDate(),
+                    month: d.toLocaleString("en-US", { month: "short" }),
+                };
+            });
+            renderView("news-template", "news", newsWithDate);
+        })();
+
+        // Clip 10: Newsletter Sign Up
+        async function signup(e) {
+            e.preventDefault(); // chặn form tải lại trang
+
+            try {
+                const form = e.target;
+                const email = form.querySelector('#email').value;
+
+                await subscribe(email);
+                showToast("success", "Your email has been saved successfully!");
+                form.reset();
+            } catch (error) {
+                // ví dụ: email đã đăng ký rồi (trùng khoá chính)
+                showToast("warning", error.message);
+                console.error(error);
+            }
+        }
+    </script>
 </body>
 
 </html>
