@@ -13,7 +13,7 @@
     <!-- TailwindCSS & Flowbite-->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://flowbite.com/docs/main.css?v=4.0.1" id="theme">
-    <title>Web1 Project - Blogs</title>
+    <title>Web1 Project - Blogs Details</title>
     <style type="text/tailwindcss">
         @theme {
             --font-heading: "Changa One", cursive;
@@ -87,11 +87,13 @@
                                     d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
                             </svg>
                         </div>
-                        <input type="text" id="input-group-2" class="block w-full ps-4 pe-3 
+                        <form action="blogs.html">
+                        <input type="text" id="input-group-2" name="keyword" class="block w-full ps-4 pe-3 
                             bg-neutral-secondary-medium border 
                             border-default-medium text-heading text-sm rounded-full 
                             focus:ring-brand focus:border-brand 
                             shadow-xs placeholder:text-body" placeholder="Search">
+                        </form>
                     </div>
                     <button data-collapse-toggle="navbar-search" type="button" class="inline-flex items-center p-2 w-10 h-10 
                         justify-center text-sm text-body rounded-base 
@@ -118,12 +120,14 @@
                                     d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
                             </svg>
                         </div>
-                        <input type="text" id="input-group-1" class="block w-full ps-9 pe-3 py-2.5 
+                        <form action="blogs.html">
+                        <input type="text" id="input-group-1" name="keyword" class="block w-full ps-9 pe-3 py-2.5 
                             bg-neutral-secondary-medium border 
                             border-default-medium text-heading 
                             text-sm rounded-base focus:ring-brand 
                             focus:border-brand shadow-xs 
                             placeholder:text-body" placeholder="Search">
+                        </form>
                     </div>
                     <ul class="font-medium flex flex-col p-4 
                         md:p-0 mt-4 border border-default rounded-base 
@@ -170,16 +174,27 @@
                                 text-heading rounded hover:bg-neutral-tertiary 
                                 md:hover:bg-transparent md:border-0 
                                 md:hover:text-cyan-600! md:p-0 
-                                md:dark:hover:bg-transparent">Register</a>
+                                md:dark:hover:bg-transparent isLogout">Register</a>
+                            <a href="#" data-modal-target="crud-modal" data-modal-toggle="crud-modal"
+                            class="py-2 px-3 
+                                text-heading rounded hover:bg-neutral-tertiary 
+                                md:hover:bg-transparent md:border-0 
+                                md:hover:text-cyan-600! md:p-0 
+                                md:dark:hover:bg-transparent isLogin hidden">Profile</a>
                         </li>
                         <li>
                             <a href="login.html" class="block py-2 px-3 
                                 text-heading rounded hover:bg-neutral-tertiary 
                                 md:hover:bg-transparent md:border-0 
                                 md:hover:text-cyan-600! md:p-0 
-                                md:dark:hover:bg-transparent">Login</a>
+                                md:dark:hover:bg-transparent isLogout">Login</a>
+                            <a href="#" class="py-2 px-3 
+                                text-heading rounded hover:bg-neutral-tertiary 
+                                md:hover:bg-transparent md:border-0 
+                                md:hover:text-cyan-600! md:p-0 
+                                md:dark:hover:bg-transparent isLogin hidden logout-btn">Logout</a>
                         </li>
-                    </ul>
+                </ul>
                 </div>
             </div>
         </nav>
@@ -190,9 +205,7 @@
     <!-- Blogs -->
     <section class="max-w-7xl mx-auto p-8">
         <div class="flex flex-col md:grid md:grid-cols-[6.5fr_3.5fr] gap-8">
-            <div class="order-2 md:order-1">
-                <h1 class="font-heading text-7xl mb-8">Blogs</h1>
-                <div id="blogs"></div>
+            <div class="order-2 md:order-1" id="blog">
             </div>
             <div class="order-2 md:order-1">
                 <h1 class="font-heading text-7xl mb-4">Categories</h1>
@@ -228,85 +241,168 @@
                 <li>
                     <a href="register.html"
                         class="block py-2 px-3 text-white rounded  hover:text-pink-300! isLogout">Register</a>
+                    <a href="#" data-modal-target="crud-modal" data-modal-toggle="crud-modal"
+                    class="py-2 px-3 text-white rounded  hover:text-pink-300! isLogin hidden">Profile</a>
                 </li>
                 <li>
                     <a href="login.html"
                         class="block py-2 px-3 text-white rounded  hover:text-pink-300! isLogout">Login</a>
+                    <a href="#" class="py-2 px-3 text-white rounded  hover:text-pink-300! isLogin hidden logout-btn">Logout</a>
                 </li>
-            </ul>
+        </ul>
             </div>
         </nav>
         <div class="text-center">Copyright &copy; 2026 by 24880229 - Tran Hai Linh></div>
     </footer>
+    <!-- Toast -->
+    <div id="toast-container" class="fixed inset-0 z-50 flex items-center justify-center pointer-events-none p-4">
+        <div id="toast-success"
+            class="hidden pointer-events-auto items-center w-full max-w-sm p-4 text-body bg-neutral-primary-soft rounded-base shadow-xs border border-default"
+            role="alert">
+            <div class="inline-flex items-center justify-center shrink-0 w-7 h-7 text-fg-success bg-success-soft rounded">
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M5 11.917 9.724 16.5 19 7.5" />
+                </svg>
+                <span class="sr-only">Check icon</span>
+            </div>
+            <div class="ms-3 text-sm font-normal toast-message">Your email has been saved successfully!</div>
+            <button type="button" onclick="hideToast('success')"
+                class="ms-auto flex items-center justify-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded text-sm h-8 w-8 focus:outline-none"
+                aria-label="Close">
+                <span class="sr-only">Close</span>
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M6 18 17.94 6M18 18 6.06 6" />
+                </svg>
+            </button>
+        </div>
+        <div id="toast-warning"
+            class="hidden pointer-events-auto items-center w-full max-w-sm p-4 text-body bg-neutral-primary-soft rounded-base shadow-xs border border-default"
+            role="alert">
+            <div class="inline-flex items-center justify-center shrink-0 w-7 h-7 text-fg-warning bg-warning-soft rounded">
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 13V8m0 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+                <span class="sr-only">Warning icon</span>
+            </div>
+            <div class="ms-3 text-sm font-normal toast-message"></div>
+            <button type="button" onclick="hideToast('warning')"
+                class="ms-auto flex items-center justify-center text-body hover:text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded text-sm h-8 w-8 focus:outline-none"
+                aria-label="Close">
+                <span class="sr-only">Close</span>
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M6 18 17.94 6M18 18 6.06 6" />
+                </svg>
+            </button>
+        </div>
+    </div>
+    <!-- Profile modal -->
+    <div id="crud-modal" tabindex="-1" aria-hidden="true"
+        class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+        <div class="relative p-4 w-full max-w-md max-h-full">
+            <div class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6">
+                <div class="flex items-center justify-between border-b border-default pb-4 md:pb-5">
+                    <h3 class="text-lg font-medium text-heading">Update your profile</h3>
+                    <button type="button" id="close-btn"
+                        class="text-body bg-transparent hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center"
+                        data-modal-hide="crud-modal">
+                        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                            height="24" fill="none" viewBox="0 0 24 24">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2" d="M6 18 17.94 6M18 18 6.06 6" />
+                        </svg>
+                        <span class="sr-only">Close modal</span>
+                    </button>
+                </div>
+                <form action="#" onsubmit="handleUpdateProfile(event)">
+                    <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
+                        <input type="hidden" name="id" id="id">
+                        <div class="col-span-2">
+                            <label for="email" class="block mb-2.5 text-sm font-medium text-heading">Email</label>
+                            <input type="email" name="email" id="email" disabled
+                                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body">
+                        </div>
+                        <div class="col-span-2">
+                            <label for="name" class="block mb-2.5 text-sm font-medium text-heading">Name</label>
+                            <input type="text" name="name" id="name"
+                                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                                placeholder="Type your name" required>
+                        </div>
+                        <p id="message" class="col-span-2 text-sm text-red-600"></p>
+                    </div>
+                    <div class="flex items-center space-x-4 border-t border-default pt-4 md:pt-6">
+                        <button type="submit"
+                            class="inline-flex items-center text-white bg-cyan-600 hover:bg-cyan-700 box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Update</button>
+                        <button data-modal-hide="crud-modal" type="button"
+                            class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
     <!--Flowbite-->
     <script src="https://flowbite.com/docs/flowbite.min.js"></script>
     <!-- HandlebarJS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.8/handlebars.min.js"></script>
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/24880229.js"></script>
+    <script src="js/api/database.js"></script>
+    <script src="js/toast.js"></script>
     <script src="js/helpers/handlebars-formatDate_helpers.js"></script>
-    <script src="js/handlebars-pagination-helper.js"></script>
-    <script id="blogs-template" type="text/x-handlebars-template">
-        {{#each data.data}}
-        <div class="py-4 clear-both">
+    <script id="blog-template" type="text/x-handlebars-template">
+        {{#with data}}
+        <!-- Blog details -->
+        <div class="py-4">
             <h2 class="font-heading text-3xl"><a href="blog-details.html?id={{id}}">{{title}}</a></h2>
             <p class="py-4">by {{#if author}}{{author.name}}{{else}}Anonymous{{/if}} in <a
                     href="blogs.html?category={{category_id}}">{{category.name}}</a> on {{formatDate created_at}} <a
-                    href="blog-details.html?id={{id}}#comments">Comments ({{comments.length}})</a></p>
-            <a href="blog-details.html?id={{id}}"><img src="{{thumbpath}}" alt="{{title}}"
-                    class="float-start mb-8 me-8 rounded-xl"></a>
-            <p class="text-justify">{{summary}}</p>
-            <a href="blog-details.html?id={{id}}" class="read-more">Read more...</a>
+                    href="#comments">Comments ({{comments.length}})</a></p>
+            <img src="{{imagepath}}" alt="{{title}}" class="block w-full mb-8 me-8 rounded-xl">
+            <div class="text-justify">
+                {{{description}}}
+            </div>
         </div>
-        {{/each}}
+        <!-- Comment Form -->
+        <form>
+            <h2 class="font-heading text-3xl pb-8">Leave a comment</h2>
+            <div class="mb-6">
+                <label for="message" class="block mb-2.5 text-sm font-medium text-heading">Your message</label>
+                <textarea id="message" rows="4"
+                    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full p-3.5 shadow-xs placeholder:text-body"
+                    placeholder="Write your thoughts here..."></textarea>
+            </div>
+            <div class="float-start flex items-start mb-6">
+                <div class="flex items-center h-5">
+                    <input id="remember" type="checkbox" value=""
+                        class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft"
+                        required />
+                </div>
+                <label for="remember" class="ms-2 text-sm font-medium text-heading">I agree with the <a href="#"
+                        class="text-fg-brand hover:underline">terms and conditions</a>.</label>
+            </div>
+            <button type="submit"
+                class="text-white float-end bg-cyan-600 box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mb-4">Submit</button>
+        </form>
 
-        {{#with data.pagination}}
-        <nav aria-label="Page navigation example" class="clear-both mt-8 flex justify-center">
-            {{#pagination currentPage pageCount size}}
-            <ul class="flex -space-x-px text-sm">
-                {{#unless startFromFirstPage}}
-                <li>
-                    <a href="blogs.html?page={{../prevPage}}&category={{../category}}"
-                        class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading font-medium rounded-s-base text-sm w-9 h-9 focus:outline-none">
-                        <span class="sr-only">Previous</span>
-                        <svg class="w-4 h-4 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                            width="24" height="24" fill="none" viewBox="0 0 24 24">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                stroke-width="2" d="m15 19-7-7 7-7" />
-                        </svg>
-                    </a>
-                </li>
-                {{/unless}}
-
-                {{#each pages}}
-                {{#if isCurrent}}
-                <li>
-                    <a href="blogs.html?page={{page}}&category={{../../category}}" aria-current="page"
-                        class="flex items-center justify-center text-fg-brand bg-neutral-tertiary-medium box-border border border-default-medium hover:text-fg-brand font-medium text-sm w-9 h-9 focus:outline-none active">{{page}}</a>
-                </li>
-                {{/if}}
-                {{#unless isCurrent}}
-                <li>
-                    <a href="blogs.html?page={{page}}&category={{../../category}}"
-                        class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading font-medium text-sm w-9 h-9 focus:outline-none">{{page}}</a>
-                </li>
-                {{/unless}}
-                {{/each}}
-
-                {{#unless endAtLastPage}}
-                <li>
-                    <a href="blogs.html?page={{../nextPage}}&category={{../category}}"
-                        class="flex items-center justify-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading font-medium rounded-e-base text-sm w-9 h-9 focus:outline-none">
-                        <span class="sr-only">Next</span>
-                        <svg class="w-4 h-4 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                            width="24" height="24" fill="none" viewBox="0 0 24 24">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                stroke-width="2" d="m9 5 7 7-7 7" />
-                        </svg>
-                    </a>
-                </li>
-                {{/unless}}
-            </ul>
-            {{/pagination}}
-        </nav>
+        <!-- Comment List -->
+        <div class="clear-both" id="comments">
+            <div class="bg-heading text-white py-2 px-4 rounded-xl">Comments ({{comments.length}})</div>
+            {{#each comments}}
+            <div class="py-4">
+                <p><span class="me-8 font-semibold">{{#if author}}{{author.name}}{{else}}Anonymous{{/if}}</span><span
+                        class="float-end">{{formatDate created_at}}</span></p>
+                <p class="text-justify py-4 clear-end">{{message}}</p>
+            </div>
+            {{/each}}
+        </div>
         {{/with}}
     </script>
 
@@ -315,33 +411,30 @@
             <img src="images/marker1.png" alt="" class="me-2">
             <a href="blogs.html">Show All</a>
         </li>
-        {{#each data}}
+        {{#each data.categories}}
         <li class="flex items-center" id="category{{id}}">
             <img src="images/marker1.png" alt="" class="me-2">
-            <a href="blogs.html?category={{id}}">{{name}}</a>
+            <a href="blogs.html?category={{id}}&keyword={{../data.keyword}}">{{name}}</a>
         </li>
         {{/each}}
     </script>
-    <!-- Supabase -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/24880229.js"></script>
-    <script src="js/api/database.js"></script>
     <script>
         (async function () {
-            // đọc ?category=...&page=... trên thanh địa chỉ
             const params = new URLSearchParams(window.location.search);
-            const category = params.get('category') ?? "All";
-            const page = params.get('page') ?? 1;
+            const id = params.get("id");
 
-            const [categories, blogs] = await Promise.all([
+            const [categories, blog] = await Promise.all([
                 fetchCategoriesByType("blogs"),
-                fetchBlogsByCategoryId(category, page),
+                fetchBlogById(id),
             ]);
 
-            renderView("categories-template", "categories", categories);
-            renderView("blogs-template", "blogs", blogs);
+            renderView("categories-template", "categories", { categories, keyword: "" });
+            renderView("blog-template", "blog", blog);
 
-            highlightCategoryTab(category);
+            highlightCategoryTab(blog?.category_id);
+            if (window.location.hash === "#comments") {
+                document.querySelector("#comments")?.scrollIntoView();
+            }
         })();
 
         function highlightCategoryTab(category) {
@@ -352,6 +445,8 @@
             root.querySelector(`#category${category} a`)?.classList.add('active');
         }
     </script>
+
+
 </body>
 
 </html>
